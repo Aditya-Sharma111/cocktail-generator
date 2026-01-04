@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random cocktail generator</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🍹 Cocktail Roulette 🍹</h1>
+        <form action="/get-cocktail" method="post">
+            <button type="submit">Get Random Drink</button>
+        </form>
+        <% if (error) { %>
+            <div class="error">
+                <p><%= error %></p>
+            </div>
+
+        <% } %>
+
+        <% if (recipe) { %>
+         <div class="card">
+            <h2><%= recipe.strDrink %></h2>
+            <div class="tag-line">type: <%= recipe.strAlcoholic %> | Category: <%= recipe.strCategory %></div>
+
+            <img src="<%= recipe.strDrinkThumb %>" alt="Cocktail Image">
+            <h3>Ingredients:</h3>
+            <ul>
+                <% for(let i=1;i<=15;i++){ %>
+                    <% let ingredient =recipe['strIngredient'+i]; %>
+                    <% let measure=recipe['strMeasure'+i]; %>
+
+                    <% if(ingredient){ %>
+                        <li>
+                            <%= measure ? measure : "" %> <%= ingredient %>
+                        </li>    
+                    
+                   <%   }%>
+               <%  } %>
+            </ul>
+            <h3>Instructions:</h3>
+            <p class="instructions"><%= recipe.strInstructoins %></p>
+         </div>
+         <% } else { %>
+          <p class="placeholder">Click the button to reveal your destiny...</p>
+
+        <% } %>
+    </div>
+    
+</body>
+</html>
